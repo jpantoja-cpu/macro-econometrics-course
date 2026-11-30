@@ -1,7 +1,8 @@
 # 08_descarga_futuros.R -------------------------------------------------
 # SE CORRE EN LA PC DE LA OFICINA (Terminal Bloomberg abierta y con sesión).
-# Descarga los futuros de fed funds a 30 días (genéricos FF1 a FF6), base de las
-# sorpresas de política monetaria (Kuttner 2001; Gürkaynak, Sack y Swanson 2005).
+# Descarga los futuros de fed funds a 30 días (genéricos FF1 a FF12). FF1-FF4 son la base de las
+# sorpresas de política monetaria (Kuttner 2001; Gürkaynak, Sack y Swanson 2005); FF5-FF12 dan la
+# trayectoria esperada de la EFFR a un año para los escenarios (mecanismo-transmision).
 #
 # Cómo correrlo: abre este archivo en RStudio y presiona "Source". Al final copia
 # los comandos de Git que imprime.
@@ -17,7 +18,7 @@ local({
 if (!requireNamespace("Rblpapi", quietly = TRUE)) install.packages("Rblpapi")
 library(Rblpapi)
 
-tickers <- data.frame(ticker = paste0("FF", 1:6, " Comdty"), var = paste0("ff", 1:6),
+tickers <- data.frame(ticker = paste0("FF", 1:12, " Comdty"), var = paste0("ff", 1:12),
                       stringsAsFactors = FALSE)
 con <- blpConnect()
 

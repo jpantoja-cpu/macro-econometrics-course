@@ -254,7 +254,7 @@ guardar_fig(graf_bloque(irf_tec$choque[1], "Real", "Choque de estrés tecnológi
 # Escenarios condicionales -------------------------------------------------------------------
 # Lo que mueve a la economía no es el alza en sí sino la parte que el mercado NO esperaba. Por eso los
 # escenarios se definen como desvío de la EFFR respecto de la trayectoria que hoy descuentan los futuros
-# de fed funds (FF1-FF6; después del mes 6 se supone plana). El VAR es lineal: el desvío de cada variable
+# de fed funds (FF1-FF12; después del último contrato se supone plana). El VAR es lineal: el desvío de cada variable
 # respecto de su trayectoria "de mercado" depende solo del desvío de la EFFR (y del choque tecnológico).
 # Reuniones de decisión (calendario de la Fed): 9-dic-2026, 27-ene-2027, 17-mar-2027, 28-abr-2027;
 # la EFFR cambia al día siguiente.
@@ -275,8 +275,10 @@ fu_f <- read.csv(ruta_vtf("data", "raw", "bloomberg_futuros.csv"), stringsAsFact
 f_dat <- max(fu_f$fecha); fx <- fu_f[fu_f$fecha == f_dat, ]
 effr_d <- read.csv(ruta_vtf("data", "raw", "bloomberg_tasas.csv"), stringsAsFactors = FALSE); effr_d <- effr_d[effr_d$var == "ffr", ]
 effr0 <- effr_d$valor[which.max(as.Date(effr_d$fecha))]
-mes_fut <- seq(as.Date(format(f_dat, "%Y-%m-01")), by = "month", length.out = 6)              # FF1 = mes en curso
-mercado_fut <- setNames(sapply(1:6, function(k) { p <- fx$valor[fx$var == paste0("ff", k)]; if (length(p)) 100 - p else NA }), as.character(mes_fut))
+NFF <- max(as.integer(sub("ff", "", unique(fx$var))))                                         # contratos disponibles (FF1 a FF12)
+mes_fut <- seq(as.Date(format(f_dat, "%Y-%m-01")), by = "month", length.out = NFF)            # FF1 = mes en curso
+mercado_fut <- setNames(sapply(1:NFF, function(k) { p <- fx$valor[fx$var == paste0("ff", k)]; if (length(p)) 100 - p else NA }), as.character(mes_fut))
+message(sprintf("Trayectoria de mercado con FF1-FF%d (hasta %s)", NFF, format(max(mes_fut), "%b-%Y")))
 if (is.na(mercado_fut[1])) mercado_fut[1] <- effr0
 mercado <- approx(as.numeric(mes_fut), mercado_fut, as.numeric(meses), rule = 2)$y            # plana después del último contrato
 # EFFR promedio mensual si la Fed mueve "pasos" (pp) en cada reunión
@@ -290,6 +292,8 @@ DEF <- list(
   "Fed en pausa (no sube)"                = list(pasos = c(0, 0, 0, 0), tec = 0),
   "Fed +100 pb a enero, luego pausa"      = list(pasos = c(0.50, 0.50, 0, 0), tec = 0),
   "Fed +50 pb a enero + corrección tecnológica" = list(pasos = c(0.25, 0.25, 0, 0), tec = -15),
+  # Riesgo "1999-2000" (RBC, outlook 2027): la Fed va más allá de revertir los recortes de seguro y la tecnología se corrige
+  "Fed +100 pb a enero + corrección tecnológica" = list(pasos = c(0.50, 0.50, 0, 0), tec = -15),
   "Referencia: +50 pb que nadie esperaba" = list(desv = c(0, 0.25, rep(0.5, 10)), tec = 0))
 MES_TEC <- 3                                  # la corrección tecnológica ocurre en el tercer mes (enero de 2027)
 escala_tec <- function(caida) caida / a_tec[VARS == "tec"]   # cuántas "unidades" del choque dan esa caída al impacto
@@ -327,8 +331,8 @@ el$variable <- factor(paste0(ETQ[el$variable], ifelse(el$variable %in% EN_PB, " 
 el$escenario <- factor(el$escenario, levels = names(DEF))
 g <- ggplot(el, aes(h, valor, colour = escenario, linetype = escenario)) + geom_hline(yintercept = 0, colour = "grey50") + geom_line(linewidth = 0.8) +
   facet_wrap(~variable, scales = "free_y", ncol = 5) +
-  scale_colour_manual(values = c("#0b3c5d", "#2a9d8f", "#d1495b", "#e9a03b", "#8d99ae")) +
-  scale_linetype_manual(values = c("solid", "solid", "solid", "solid", "dashed")) +
+  scale_colour_manual(values = c("#0b3c5d", "#2a9d8f", "#d1495b", "#e9a03b", "#7b2cbf", "#8d99ae")) +
+  scale_linetype_manual(values = c("solid", "solid", "solid", "solid", "solid", "dashed")) +
   labs(title = "Escenarios de la Fed: desvío respecto de lo que hoy descuenta el mercado",
        subtitle = sprintf("Trayectoria de mercado = futuros de fed funds al %s. Corrección tecnológica: -15%% en el mes %d.", format(f_dat, "%d-%m-%Y"), MES_TEC),
        x = sprintf("Meses desde %s", format(meses[1] - 1, "%b-%Y")), y = NULL, colour = NULL, linetype = NULL) +
