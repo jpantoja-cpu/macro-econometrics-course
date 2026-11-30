@@ -46,25 +46,18 @@ Datos de mercado de Bloomberg al 26-11-2026. Este documento no contiene posicion
 
 ## 3. Escenarios: "la Fed sube 50 pb hasta enero" (`escenarios_condicionales.png`)
 
-**La clave: el mercado ya lo descuenta casi todo.** Al 26-11-2026:
-- EFFR 3,88%.
-- Futuros: 4,06% en diciembre, 4,15% en enero, 4,28% en febrero, 4,43% en abril.
-- Con reuniones el 9-dic y el 27-ene, subir 25 + 25 deja la EFFR en 4,38% desde febrero. Eso es solo **+10 pb** sobre lo descontado para febrero y **−5 pb** desde abril, porque el mercado espera algo más después.
+**Actualización del 30-11-2026: trayectoria de mercado con futuros FF1-FF12.** La versión anterior usaba FF1-FF6 y suponía la trayectoria plana desde abril de 2027. El outlook 2027 de RBC (30-nov) señalaba que el mercado descuenta unas tres alzas; con FF7-FF12 se confirma.
 
-**Escenarios, como desvío frente a la trayectoria de mercado:**
-1. **Fed +50 pb a enero, luego pausa.** Sorpresa casi nula. Efectos de 1-5 pb en tasas y de menos de 1% en activos.
-2. **Fed en pausa (no sube).** Sorpresa dovish de −55 pb desde abril. 2Y −19 pb a 6 meses y −29 pb a 12; spread HY −26 pb a 6 meses; oro +2,1% a 6 meses; IPC +0,5%.
-3. **Fed +100 pb a enero, luego pausa.** Sorpresa de +45 pb. 2Y +25 pb a 12 meses; tecnología −2,5% y spread HY +32 pb a los 3 meses; IPC −0,4%.
-4. **Fed +50 pb + corrección tecnológica de −15% en enero.** Es el escenario con efecto real visible:
-   - spread HY hasta +200 pb;
-   - 2Y −32 pb y 10Y −36 pb;
-   - producción −1,5% y nóminas −0,8% a 12 meses;
-   - desempleo +63 pb;
-   - IPC −0,7%;
-   - oro +2,1% a 12 meses y +5,1% a 24.
-5. **Referencia: +50 pb que nadie esperaba.** Equivale a dos sorpresas de +25 pb sostenidas.
+**Lo que descuenta el mercado al 30-11-2026:** EFFR 3,88%; 4,07% en diciembre, 4,32% en febrero, 4,49% en abril y **4,66% desde julio de 2027** (+78 pb, unas tres alzas).
 
-**Supuesto clave.** En el escenario 4 la Fed **no** reacciona a la corrección durante 12 meses, porque su trayectoria está fijada por construcción. Si recortara, el golpe real sería menor y la caída de tasas, mayor.
+**Escenarios, como desvío de la EFFR frente a esa trayectoria a 12 meses:**
+1. **Fed +50 pb a enero, luego pausa** (escenario base de RBC): **−28 pb**, una sorpresa hacia tasas más bajas. A 12 meses: 2Y −12 pb, oro +0,8%.
+2. **Fed en pausa:** −78 pb. 2Y −21 pb a 6 meses y −40 pb a 12; oro +2,0% a 12 meses; IPC +0,5%.
+3. **Fed +100 pb a enero, luego pausa:** solo +22 pb, porque el mercado ya espera 4,66%. 2Y +15 pb a 6 meses.
+4. **Fed +50 pb + corrección del Nasdaq de −15% en enero:** spread HY hasta +195 pb; 2Y −36 pb y 10Y −34 pb; a 12 meses producción −1,5%, nóminas −0,8%, desempleo +62 pb, IPC −0,5%, oro +2,7% (+5,5% a 24).
+5. **Nuevo — Fed +100 pb + corrección tecnológica ("1999-2000", riesgo central de RBC):** spread HY hasta +233 pb; 10Y hasta −56 pb; el 2Y casi no cambia (la Fed dura y la búsqueda de refugio se compensan); desempleo +61 pb, IPC −0,8%, oro +1,6% a 12 meses.
+
+**Supuesto clave.** En los escenarios 4 y 5 la Fed no reacciona a la corrección durante 12 meses. RBC respalda en parte este supuesto: espera que la Fed resista recortar mientras la inflación siga alta.
 
 ## 4. Traducción a reservas (script 03, `portafolios_escenarios.png`)
 
@@ -72,25 +65,21 @@ Retorno a 12 meses, en pb, como desvío frente al escenario de mercado. 1 pb = 1
 
 | Escenario | Letras 1M | 3M | 6M | 1 año | 2 años | Oro |
 |---|---|---|---|---|---|---|
-| Fed +50 a enero, pausa | −1 | −1 | −1 | +1 | +4 | +15 |
-| Fed en pausa | −38 | −34 | −24 | −2 | +41 | +133 |
-| Fed +100 a enero, pausa | +36 | +32 | +23 | +3 | −33 | −103 |
-| Fed +50 + corrección tecnológica | −1 | −1 | +1 | +7 | +19 | +211 |
+| Fed +50 a enero, pausa (base RBC) | −11 | −9 | −6 | +2 | +20 | +79 |
+| Fed en pausa | −48 | −42 | −29 | −1 | +57 | +196 |
+| Fed +100 a enero, pausa | +26 | +24 | +18 | +5 | −17 | −39 |
+| Fed +50 + corrección tecnológica | −11 | −9 | −4 | +9 | +35 | +274 |
+| Fed +100 + corrección tecnológica (1999-2000) | +26 | +24 | +19 | +12 | −2 | +157 |
 | +50 pb que nadie esperaba | +40 | +35 | +25 | +3 | −37 | −115 |
 
 **Lectura para la gestión:**
-- **"+50 pb hasta enero" no es un riesgo para PL y PL2:** el mercado ya lo descuenta. Un portafolio de letras cortas casi no cambia frente a lo que ya rinde.
-- **El riesgo relevante es la sorpresa, en ambos sentidos:**
-  - Si la Fed no sube, las letras cortas renuevan a tasas menores (−35 pb en 12 meses) y ganan 2 años y oro.
-  - Si sube más de lo esperado, ganan las letras cortas y pierden 2 años y oro.
-- **El plazo de 1 año es casi neutro en todos los escenarios.** Comprado hoy, su retorno a 12 meses queda fijado por la tasa de compra.
-- **El oro es la cobertura natural frente al estrés tecnológico** (+2,1% a 12 meses). Frente a una Fed más dura, en cambio, cae junto con los bonos.
+- **El mercado ya descuenta más alzas de las que probablemente hará la Fed.** Con dos alzas y pausa, las letras cortas rinden algo menos de lo que sugiere la curva, y ganan el tramo de 2 años y el oro.
+- **Para que ganen las letras cortas hace falta una Fed más dura que el mercado** (más de tres alzas).
+- **En el escenario "1999-2000" ganan a la vez las letras cortas y el oro;** el 2 años queda neutro.
+- **El plazo de 1 año es casi neutro en todos los escenarios** (−1 a +12 pb).
+- **El oro a 12 meses es poco preciso** (ver sección 6): la dirección es firme, el tamaño no.
 
-**Limitaciones:**
-- Rendimientos de 3M a 1 año por hipótesis de expectativas sobre la EFFR.
-- Modelo lineal: una corrección del 15% se trata como 3,4 veces un choque típico.
-- Las respuestas reales tienen bandas amplias.
-- La trayectoria de mercado se supone plana después de abril de 2027.
+**Limitaciones:** rendimientos de 3M a 1 año por hipótesis de expectativas; modelo lineal; respuestas reales con bandas amplias; trayectoria de mercado plana después de octubre de 2027.
 
 ## 5. ¿Pega más una alza cuando los mercados ya están tensos? (script 04)
 
